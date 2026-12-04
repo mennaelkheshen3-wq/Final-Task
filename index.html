@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير عن JavaScript</title>
+<style>
+    * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #fef9e7;
+    color: #222;
+    margin: 0;
+    line-height: 1.9;
+  }
+  header {
+    background: #f1c40f;
+    color: #222;
+    text-align: center;
+    padding: 30px 15px;
+  }
+  header h1 { margin: 0; font-size: 30px; }
+  header p { margin: 5px; font-weight: bold; }
+  nav {
+    background: #222;
+    text-align: center;
+    padding: 12px;
+  }
+  nav a { color: #f1c40f; text-decoration: none; margin: 0 12px; font-weight: bold; }
+  .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .card h2 { color: #b7950b; border-bottom: 2px solid #f1c40f; padding-bottom: 8px; }
+  img { width: 100%; border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+  th { background: #222; color: #f1c40f; }
+  code { background: #f8f9f9; padding: 3px 8px; border-radius: 5px; color: #c0392b; font-weight: bold; }
+  button {
+    background: #222;
+    color: #f1c40f;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+  }
+  button:hover { background: #444; }
+  #welcomeMsg {
+    display: none;
+    background: #d4efdf;
+    color: #145a32;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+  }
+  #jsDemo {
+    background: #fef9e7;
+    border: 2px dashed #f1c40f;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  footer { text-align: center; color: #777; padding: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>تقرير عن لغة JavaScript</h1>
+  <p>التكليف النهائي | إعداد: منة اللة حسن ابراهيم الخشن | د / مهى زغلول 💗</p>
+</header>
+
+<nav>
+  <a href="#about">ما هي؟</a>
+  <a href="#uses">استخداماتها</a>
+  <a href="#example">مثال عملي</a>
+</nav>
+
+<div class="container">
+
+  <div class="card" style="text-align:center;">
+    <h2>أهلاً بيك في صفحتي 👋</h2>
+    <p>جربي الأزرار دي، دي التفاعل بتاع JavaScript</p>
+    <button onclick="showWelcome()">اضغط هنا للترحيب</button>
+    <button onclick="changeColor()">غير لون الخلفية 🎨</button>
+    <button onclick="toggleSection()">إظهار / إخفاء الخاتمة</button>
+    <div id="welcomeMsg">أهلاً وسهلاً بيكي يا دكتورة مهى في تقريري عن JavaScript 💗</div>
+  </div>
+
+  <div class="card" id="about">
+    <h2>ما هي لغة JavaScript؟</h2>
+    <p>JavaScript هي لغة برمجة مشهورة جداً، بتخلي صفحة الويب <b>حية وتفاعلية</b>، مش مجرد كلام ثابت. يعني لما تدوسي على زرار ويحصل حاجة، ده شغل JavaScript.</p>
+    <p>اتعملت سنة <b>1995</b>، وبتشتغل مع <code>HTML</code> اللي بيعمل الهيكل، و <code>CSS</code> اللي بيعمل الشكل والألوان.</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript">
+  </div>
+
+  <div class="card" id="uses">
+    <h2>استخدامات JavaScript</h2>
+    <ul>
+      <li>عمل أزرار تفاعلية وقوائم</li>
+      <li>التحقق من البيانات زي السن والدرجة</li>
+      <li>تغيير الألوان وإظهار وإخفاء الأقسام</li>
+      <li>عمل مواقع وتطبيقات كاملة</li>
+    </ul>
+
+    <table>
+      <tr><th>اللغة</th><th>وظيفتها</th></tr>
+      <tr><td>HTML</td><td>بناء الصفحة</td></tr>
+      <tr><td>CSS</td><td>تنسيق وألوان الصفحة</td></tr>
+      <tr><td>JavaScript</td><td>التفاعل والحيوية</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="example">
+    <h2>مثال عملي - جربيه بنفسك</h2>
+    <p>اكتبي اسمك ودوسي على الزرار:</p>
+    <input type="text" id="myName" placeholder="اكتبي اسمك هنا" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
+    <button onclick="sayHello()">سلمي عليا</button>
+    <div id="jsDemo">النتيجة هتظهر هنا...</div>
+  </div>
+
+  <div class="card" id="hideSection">
+    <h2>الخاتمة</h2>
+    <p>في النهاية، JavaScript هي اللي بتحول الصفحة من ورقة ثابتة لصفحة بتتكلم مع المستخدم. وبدونها مفيش مواقع تفاعلية زي الفيسبوك والواتساب واليوتيوب.</p>
+  </div>
+
+</div>
+
+<footer>تم إعداد هذا التقرير كتكليف نهائي - 2026</footer>
+
+<script>
+  function showWelcome() {
+    alert("أهلاً بيكي في تقريري عن JavaScript!");
+    document.getElementById("welcomeMsg").style.display = "block";
+  }
+  let colors = ["#fef9e7", "#eafaf1", "#ebf5fb", "#fdedec", "#f4ecf7"];
+  let i = 0;
+  function changeColor() {
+    i = (i + 1) % colors.length;
+    document.body.style.background = colors[i];
+  }
+  function toggleSection() {
+    let sec = document.getElementById("hideSection");
+    if (sec.style.display === "none") {
+      sec.style.display = "block";
+    } else {
+      sec.style.display = "none";
+    }
+  }
+  function sayHello() {
+    let name = document.getElementById("myName").value;
+    if (name === "") {
+      document.getElementById("jsDemo").innerText = "اكتبي اسمك الأول 😊";
+    } else {
+      document.getElementById("jsDemo").innerText = "أهلاً بيكي يا " + name + "، نورتي صفحتي 💗";
+    }
+  }
+</script>
+
+</body>
+</html>
